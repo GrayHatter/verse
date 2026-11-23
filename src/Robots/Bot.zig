@@ -91,6 +91,10 @@ pub const Name = enum {
     googleother,
     /// LLM training set scraper
     gptbot,
+    /// LLM slop
+    /// lies about behavior
+    /// Kaupr https://kaupr.com/about/crawler
+    kaupr,
     /// LLM search crawler
     /// ignores robots.txt
     keenable_user,
@@ -165,6 +169,8 @@ pub const Name = enum {
             .scrybot, // non-responsive to contact
             .techspybot, // non-responsive to contact
             .youbot, // non-responsive to contact, ignores robots.txt
+
+            .kaupr, // lies about behavior
             => true,
 
             .academicbotrtu,
@@ -225,6 +231,7 @@ pub const Name = enum {
             .techspybot, // non-responsive to contact
             .youbot, // non-responsive to contact, ignores robots.txt
             .zoominfobot,
+            .kaupr, // lies about behavior
             => true,
 
             .abliterantbot, // ignores robots.txt
@@ -287,6 +294,7 @@ pub const Name = enum {
             .ccbot,
             .claude_searchbot,
             .claudebot,
+            .kaupr, // lies about behavior
             .crolbot,
             .dotbot,
             .dxxsearch,
@@ -343,6 +351,7 @@ pub const Name = enum {
             .googlebot => "GoogleBot",
             .googleother => "GoogleOther",
             .gptbot => "GPTBot",
+            .kaupr => "Kaupr",
             .keenable_user => "Keenable-User",
             .keenablebot => "KeenableBot",
             .metaexternalagent => "meta-externalagent",
@@ -397,6 +406,7 @@ pub const Name = enum {
             .googlebot => "Googlebot/",
             .googleother => null,
             .gptbot => "GPTBot/",
+            .kaupr => "Kaupr/",
             .keenable_user => null, // TODO
             .keenablebot => "KeenableBot/",
             .lounge_irc_client => null,
@@ -457,6 +467,7 @@ pub const Name = enum {
             .elevenlabscrawler,
             .epochal,
             .exasearchbot,
+            .kaupr,
             .keenable_user,
             .keenablebot,
             .mj12bot,
@@ -628,6 +639,7 @@ pub const bots: std.EnumArray(Name, Identity) = .{
         .{ .bot = .googlebot, .network = .{ .nets = &[_][]const u8{"66.249"} } },
         .{ .bot = .googleother, .network = .{ .nets = &[_][]const u8{"66.249"} } },
         .{ .bot = .gptbot, .network = .{ .nets = &[_][]const u8{"74.7.227"} } }, // incomplete ip list
+        .{ .bot = .kaupr, .network = null },
         .{ .bot = .keenable_user, .network = null },
         .{ .bot = .keenablebot, .network = null }, // published on their site, but they're malicious
         .{ .bot = .lounge_irc_client, .network = null },
