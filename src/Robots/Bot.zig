@@ -146,101 +146,109 @@ pub const Name = enum {
 
     pub fn isMalicious(n: Name) bool {
         return switch (n) {
-            .abliterantbot => true, // ignores robots.txt
-            .academicbotrtu => false,
-            .ahrefsbot => false,
-            .amazonbot => true,
-            .amzn_searchbot => true, // ignores robots.txt
-            .amzn_user => false,
-            .applebot => false,
-            .archiveorgbot => false,
-            .backlinksextendedbot => false,
-            .barkrowler => false,
-            .bingbot => false,
-            .bravebot => true,
-            .bytespider => false,
-            .ccbot => false,
-            .claude_searchbot => true,
-            .claudebot => true,
-            .crolbot => false,
-            .dataforseobot => false,
-            .discordbot => false,
-            .dotbot => false,
-            .duckduckbot => false,
-            .dxxsearch => true, // hyper aggressive
-            .elevenlabscrawler => true, // buys data, or fails to ident
-            .epochal => true, // malformed UA
-            .exasearchbot => true,
-            .googlebot => false,
-            .googleother => false,
-            .gptbot => false,
-            .keenable_user => true,
-            .keenablebot => true, //
-            .lounge_irc_client => false,
-            .metaexternalagent => true, // buggy crawler that can't behave
-            .mj12bot => true,
-            .mwmbl => false,
-            .oai_searchbot => false,
-            .other_malicious => true,
-            .perplexitybot => false,
-            .reflectionbot => true, // sends broken data
-            .scrybot => true, // non-responsive to contact
-            .siteauditbot => false,
-            .sleepbot => false,
-            .sofyabot => false, // ignores x-robots-tag but seems to be trying
-            .sogou_web_spider => false,
-            .techspybot => true, // non-responsive to contact
-            .unknown => false, // assume good faith :/
-            .youbot => true, // non-responsive to contact, ignores robots.txt
-            .zoominfobot => false,
+            .abliterantbot, // ignores robots.txt
+            .amazonbot,
+            .amzn_searchbot, // ignores robots.txt
+            .bravebot,
+            .claude_searchbot,
+            .claudebot,
+            .dxxsearch, // hyper aggressive
+            .elevenlabscrawler, // buys data, or fails to ident
+            .epochal, // malformed UA
+            .exasearchbot,
+            .keenable_user,
+            .keenablebot, //
+            .metaexternalagent, // buggy crawler that can't behave
+            .mj12bot,
+            .other_malicious,
+            .reflectionbot, // sends broken data
+            .scrybot, // non-responsive to contact
+            .techspybot, // non-responsive to contact
+            .youbot, // non-responsive to contact, ignores robots.txt
+            => true,
+
+            .academicbotrtu,
+            .ahrefsbot,
+            .amzn_user,
+            .applebot,
+            .archiveorgbot,
+            .backlinksextendedbot,
+            .barkrowler,
+            .bingbot,
+            .bytespider,
+            .ccbot,
+            .crolbot,
+            .dataforseobot,
+            .discordbot,
+            .dotbot,
+            .duckduckbot,
+            .googlebot,
+            .googleother,
+            .gptbot,
+            .lounge_irc_client,
+            .mwmbl,
+            .oai_searchbot,
+            .perplexitybot,
+            .siteauditbot,
+            .sleepbot,
+            .sofyabot, // ignores x-robots-tag but seems to be trying
+            .sogou_web_spider,
+            .zoominfobot,
+            => false,
+
+            .unknown, // assume good faith :/
+            => false,
         };
     }
 
     pub fn seoBot(n: Name) bool {
         return switch (n) {
-            .abliterantbot => false, // ignores robots.txt
-            .academicbotrtu => true,
-            .ahrefsbot => true,
-            .amazonbot => false,
-            .amzn_searchbot => true, // ignores robots.txt
-            .amzn_user => false,
-            .applebot => false,
-            .archiveorgbot => false,
-            .backlinksextendedbot => true,
-            .barkrowler => true,
-            .bingbot => false,
-            .bravebot => true,
-            .bytespider => true,
-            .ccbot => false,
-            .claude_searchbot => true,
-            .claudebot => false,
-            .crolbot => false,
-            .dataforseobot => true,
-            .dotbot => true,
-            .duckduckbot => true,
-            .dxxsearch => true,
-            .elevenlabscrawler => true, // buys data, or fails to ident
-            .epochal => true, // malformed UA
-            .exasearchbot => true,
-            .googlebot => false,
-            .googleother => false,
-            .gptbot => false,
-            .keenable_user => false,
-            .keenablebot => false,
-            .metaexternalagent => false, // buggy crawler that can't behave
-            .mj12bot => true,
-            .mwmbl => false,
-            .oai_searchbot => false,
-            .perplexitybot => false,
-            .reflectionbot => false, // sends broken data
-            .scrybot => true, // non-responsive to contact
-            .siteauditbot => true,
-            .sleepbot => true,
-            .sofyabot => false,
-            .sogou_web_spider => false,
-            .techspybot => true, // non-responsive to contact
-            .youbot => true, // non-responsive to contact, ignores robots.txt
-            .zoominfobot => true,
+            .academicbotrtu,
+            .ahrefsbot,
+            .amzn_searchbot, // ignores robots.txt
+            .backlinksextendedbot,
+            .barkrowler,
+            .bravebot,
+            .bytespider,
+            .claude_searchbot,
+            .dataforseobot,
+            .dotbot,
+            .duckduckbot,
+            .dxxsearch,
+            .elevenlabscrawler, // buys data, or fails to ident
+            .epochal, // malformed UA
+            .exasearchbot,
+            .mj12bot,
+            .scrybot, // non-responsive to contact
+            .siteauditbot,
+            .sleepbot,
+            .techspybot, // non-responsive to contact
+            .youbot, // non-responsive to contact, ignores robots.txt
+            .zoominfobot,
+            => true,
+
+            .abliterantbot, // ignores robots.txt
+            .amazonbot,
+            .amzn_user,
+            .applebot,
+            .archiveorgbot,
+            .bingbot,
+            .ccbot,
+            .claudebot,
+            .crolbot,
+            .googlebot,
+            .googleother,
+            .gptbot,
+            .keenable_user,
+            .keenablebot,
+            .metaexternalagent, // buggy crawler that can't behave
+            .mwmbl,
+            .oai_searchbot,
+            .perplexitybot,
+            .reflectionbot, // sends broken data
+            .sofyabot,
+            .sogou_web_spider,
+            => false,
 
             // robots.txt doesn't apply so returns a friendly name
             .discordbot => false,
@@ -252,52 +260,55 @@ pub const Name = enum {
 
     pub fn llmScraper(n: Name) bool {
         return switch (n) {
-            .abliterantbot => true, // ignores robots.txt
-            .academicbotrtu => false,
-            .ahrefsbot => false,
-            .amazonbot => true,
-            .amzn_searchbot => true, // ignores robots.txt
-            .amzn_user => true,
-            .applebot => false,
-            .archiveorgbot => false,
-            .backlinksextendedbot => false,
-            .barkrowler => true,
-            .bingbot => false,
-            .bravebot => true,
-            .bytespider => true,
-            .ccbot => true,
-            .claude_searchbot => true,
-            .claudebot => true,
-            .crolbot => true,
-            .dataforseobot => false,
-            .discordbot => false,
-            .dotbot => true,
-            .duckduckbot => false,
-            .dxxsearch => true,
-            .elevenlabscrawler => true, // buys data, or fails to ident
-            .epochal => true, // malformed UA
-            .exasearchbot => true,
-            .googlebot => false,
-            .googleother => true,
-            .gptbot => true,
-            .keenable_user => true,
-            .keenablebot => true,
-            .lounge_irc_client => false,
-            .metaexternalagent => true, // buggy crawler that can't behave
-            .mj12bot => true,
-            .mwmbl => false,
-            .oai_searchbot => true,
-            .other_malicious => true,
-            .perplexitybot => true,
-            .reflectionbot => true, // sends broken data
-            .scrybot => true, // non-responsive to contact
-            .siteauditbot => false,
-            .sleepbot => true,
-            .sofyabot => false,
-            .sogou_web_spider => true,
-            .techspybot => true, // non-responsive to contact
-            .youbot => true, // non-responsive to contact, ignores robots.txt
-            .zoominfobot => false,
+            .academicbotrtu,
+            .ahrefsbot,
+            .applebot,
+            .archiveorgbot,
+            .backlinksextendedbot,
+            .bingbot,
+            .dataforseobot,
+            .discordbot,
+            .duckduckbot,
+            .googlebot,
+            .lounge_irc_client,
+            .mwmbl,
+            .siteauditbot,
+            .sofyabot,
+            .zoominfobot,
+            => false,
+
+            .abliterantbot, // ignores robots.txt
+            .amazonbot,
+            .amzn_searchbot, // ignores robots.txt
+            .amzn_user,
+            .barkrowler,
+            .bravebot,
+            .bytespider,
+            .ccbot,
+            .claude_searchbot,
+            .claudebot,
+            .crolbot,
+            .dotbot,
+            .dxxsearch,
+            .elevenlabscrawler, // buys data, or fails to ident
+            .epochal, // malformed UA
+            .exasearchbot,
+            .googleother,
+            .gptbot,
+            .keenable_user,
+            .keenablebot,
+            .metaexternalagent, // buggy crawler that can't behave
+            .mj12bot,
+            .oai_searchbot,
+            .other_malicious,
+            .perplexitybot,
+            .reflectionbot, // sends broken data
+            .scrybot, // non-responsive to contact
+            .sleepbot,
+            .sogou_web_spider,
+            .techspybot, // non-responsive to contact
+            .youbot, // non-responsive to contact, ignores robots.txt
+            => true,
 
             .unknown => false, // assume good faith :/
         };
@@ -357,56 +368,6 @@ pub const Name = enum {
         };
     }
 
-    pub fn obeysCrawlDelay(comptime name: Name) bool {
-        return switch (name) {
-            .abliterantbot => false, // ignores robots
-            .academicbotrtu => false, // TODO
-            .ahrefsbot => false, // TODO
-            .amazonbot => false, // TODO
-            .amzn_searchbot => false,
-            .amzn_user => false, // TODO
-            .applebot => false,
-            .backlinksextendedbot => false, // TODO
-            .barkrowler => false, // TODO
-            .bingbot => false,
-            .bravebot => false, // TODO
-            .bytespider => false, // TODO
-            .ccbot => false, // TODO
-            .claude_searchbot => false,
-            .claudebot => false,
-            .crolbot => true, // TODO
-            .dataforseobot => false, // TODO
-            .dotbot => false, // TODO
-            .duckduckbot => false, // TODO
-            .dxxsearch => false, // TODO
-            .exasearchbot => false, // TODO
-            .googlebot => false,
-            .googleother => false,
-            .gptbot => false,
-            .keenable_user => false, // TODO
-            .keenablebot => false, // ignores robots.txt
-            .metaexternalagent => false,
-            .mj12bot => false, // TODO
-            .mwmbl => false, // TODO
-            .oai_searchbot => false, // TODO
-            .other_malicious => false,
-            .other_malicious => false,
-            .perplexitybot => false, // TODO
-            .scrybot => false,
-            .siteauditbot => false, // TODO
-            .sleepbot => false, // TODO
-            .sofyabot => true, // TODO
-            .sogou_web_spider => true,
-            .techspybot => false,
-            .youbot => false,
-
-            .archiveorgbot => true, // allowed to ignore robots
-            .discordbot => false, // Allowed to ignore robots.txt
-            .lounge_irc_client => false,
-            .unknown => false,
-        };
-    }
-
     pub fn verIdent(comptime name: Name) ?[]const u8 {
         return switch (name) {
             .abliterantbot => "AbliterantBot/",
@@ -462,50 +423,52 @@ pub const Name = enum {
 
     pub fn ident(comptime name: Name, str: []const u8) bool {
         return switch (name) {
-            .abliterantbot => find(u8, str, "AbliterantBot/0.1 (+https://abliterant.ai)") != null,
-            .academicbotrtu => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .ahrefsbot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .amazonbot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .amzn_searchbot => find(u8, str, "Amzn-SearchBot/") != null,
-            .amzn_user => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
             .applebot => endsWith(u8, str, "Applebot/0.1; +http://www.apple.com/go/applebot)"),
-            .backlinksextendedbot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .barkrowler => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
             .bingbot => find(u8, str, "compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)") != null,
-            .bravebot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .bytespider => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .ccbot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
             .claude_searchbot => endsWith(u8, str, "compatible; Claude-SearchBot/1.0; +claudebot@anthropic.com)"),
             .claudebot => endsWith(u8, str, "compatible; ClaudeBot/1.0; +claudebot@anthropic.com)"),
-            .crolbot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .dataforseobot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
             .discordbot => eql(u8, str, "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)"),
-            .dotbot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .duckduckbot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .dxxsearch => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .elevenlabscrawler => find(u8, str, "ElevenlabsCrawler") != null,
-            .epochal => find(u8, str, "Epochal") != null,
-            .exasearchbot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
             .googlebot => endsWith(u8, str, "Googlebot/2.1; +http://www.google.com/bot.html)"),
             .googleother => endsWith(u8, str, "GoogleOther"),
             .gptbot => endsWith(u8, str, "compatible; GPTBot/1.2; +https://openai.com/gptbot)"),
-            .keenable_user => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .keenablebot => find(u8, str, "KeenableBot/") != null,
             .lounge_irc_client => eql(u8, str, "Mozilla/5.0 (compatible; The Lounge IRC Client; +https://github.com/thelounge/thelounge) facebookexternalhit/1.1 Twitterbot/1.0"),
             .metaexternalagent => eql(u8, str, "meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)"),
-            .mj12bot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .mwmbl => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .oai_searchbot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .perplexitybot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .reflectionbot => find(u8, str, "Mozilla/5.0 (compatible; Reflectionbot/1.0; +https://reflection.ai/bot)") != null,
+            .reflectionbot => startsWith(u8, str, "Mozilla/5.0 (compatible; Reflectionbot/1.0; +https://reflection.ai/bot)"),
             .scrybot => startsWith(u8, str, "ScryBot/1.0 (+https://scry.io; ethical public-content crawler)"),
-            .siteauditbot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .sleepbot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
-            .sofyabot => find(u8, str, comptime name.robotsTxtName()) != null,
             .sogou_web_spider => find(u8, str, "Sogou web spider/") != null,
-            .techspybot => find(u8, str, "Mozilla/5.0 (compatible; Reflectionbot/1.0; +https://reflection.ai/bot)") != null,
             .youbot => startsWith(u8, str, "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; YouBot/1.0"),
-            .zoominfobot => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
+
+            .abliterantbot,
+            .academicbotrtu,
+            .ahrefsbot,
+            .amazonbot,
+            .amzn_searchbot,
+            .amzn_user,
+            .backlinksextendedbot,
+            .barkrowler,
+            .bravebot,
+            .bytespider,
+            .ccbot,
+            .crolbot,
+            .dataforseobot,
+            .dotbot,
+            .duckduckbot,
+            .dxxsearch,
+            .elevenlabscrawler,
+            .epochal,
+            .exasearchbot,
+            .keenable_user,
+            .keenablebot,
+            .mj12bot,
+            .mwmbl,
+            .oai_searchbot,
+            .perplexitybot,
+            .siteauditbot,
+            .sleepbot,
+            .sofyabot,
+            .techspybot,
+            .zoominfobot,
+            => find(u8, str, comptime name.robotsTxtName()) != null, // TODO improve search
 
             .other_malicious => false,
             .unknown => false,
@@ -514,8 +477,7 @@ pub const Name = enum {
     }
 
     test {
-        _ = &std.testing.refAllDecls(@This());
-        _ = obeysCrawlDelay;
+        std.testing.refAllDecls(@This());
     }
 };
 

@@ -354,16 +354,8 @@ pub fn dumpDebugData(frame: *const Frame, comptime opt: DumpDebugOptions) void {
 }
 
 pub fn requireValidUser(frame: *Frame) error{ Unauthorized, Unauthenticated }!void {
-    if (frame.user) |user| {
-        if (user.valid()) {
-            return;
-        } else {
-            return error.Unauthorized;
-        }
-    } else {
-        return error.Unauthenticated;
-    }
-    comptime unreachable;
+    const user = frame.user orelse return error.Unauthenticated;
+    if (!user.valid()) return error.Unauthorized;
 }
 
 pub fn raze(f: *Frame) void {
