@@ -169,7 +169,7 @@ pub const Name = enum {
             .scrybot, // non-responsive to contact
             .techspybot, // non-responsive to contact
             .youbot, // non-responsive to contact, ignores robots.txt
-
+            .sogou_web_spider, // ignores robots.txt
             .kaupr, // lies about behavior
             => true,
 
@@ -198,7 +198,6 @@ pub const Name = enum {
             .siteauditbot,
             .sleepbot,
             .sofyabot, // ignores x-robots-tag but seems to be trying
-            .sogou_web_spider,
             .zoominfobot,
             => false,
 
