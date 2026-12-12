@@ -265,6 +265,17 @@ test Agent {
         Agent.init(reflect),
     );
     try std.testing.expectEqual(Agent.init(reflect).isMalicious(), true);
+
+    const ipad_age_str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15";
+    try std.testing.expectEqualDeep(
+        Agent{ .browser = .{ .name = .safari, .version = 27, .version_string = "27.2" } },
+        Agent.init(ipad_age_str),
+    );
+    try std.testing.expectEqual(Agent.init(ipad_age_str).isMalicious(), false);
+    const age: std.Io.Duration = Agent.init(ipad_age_str).browser.age(.{
+        .nanoseconds = std.time.ns_per_s * 1797112450,
+    }) catch .fromSeconds(0);
+    try std.testing.expectEqual(std.Io.Duration.fromSeconds(7743250), age);
 }
 
 pub fn init(ua_str: []const u8) UserAgent {
